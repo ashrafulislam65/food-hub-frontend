@@ -12,6 +12,7 @@ const links = [
   { href: "/admin/categories", label: "Category" },
   { href: "/admin/banners", label: "Banner" },
   { href: "/admin/settings", label: "Settings" },
+  { href: "/admin/account", label: "Account" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
