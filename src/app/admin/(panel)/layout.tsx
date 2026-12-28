@@ -1,5 +1,7 @@
 "use client";
 
+import { confirmAction } from "@/lib/alert";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -38,7 +40,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Link>
         ))}
         <button
-          onClick={() => {
+          onClick={async () => {
+            if (!(await confirmAction("Logout করবেন?", "Logout"))) return;
             localStorage.removeItem("token");
             router.replace("/admin/login");
           }}

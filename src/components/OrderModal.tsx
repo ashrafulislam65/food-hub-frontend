@@ -1,5 +1,7 @@
 "use client";
 
+import { showError, successBox } from "@/lib/alert";
+
 import { useState } from "react";
 import type { Product, Setting, Variant } from "@/types";
 
@@ -42,8 +44,10 @@ export default function OrderModal({ product, variant, quantity, setting, onClos
       const json = await res.json();
       if (!res.ok) throw new Error(json.errors?.[0]?.message || json.message);
       setDone(json);
+      successBox("অর্ডার সফল হয়েছে!", `অর্ডার নম্বর: #${json.orderId}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Order hoy nai, abar cheshta korun");
+      showError(err instanceof Error ? err.message : "অর্ডার হয়নি, আবার চেষ্টা করুন");
     } finally {
       setLoading(false);
     }

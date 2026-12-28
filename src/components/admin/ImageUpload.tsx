@@ -1,5 +1,7 @@
 "use client";
 
+import { showError } from "@/lib/alert";
+
 import { useState } from "react";
 import { adminFetch } from "@/lib/adminApi";
 
@@ -17,7 +19,7 @@ export default function ImageUpload({ onUpload }: { onUpload: (url: string) => v
       const json = await (await adminFetch("/upload", { method: "POST", body })).json();
       onUpload(json.url);
     } catch (err) {
-      alert((err as Error).message);
+      showError((err as Error).message);
     } finally {
       setLoading(false);
       input.value = "";

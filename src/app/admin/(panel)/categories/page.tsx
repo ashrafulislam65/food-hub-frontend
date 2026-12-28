@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError, confirmAction } from "@/lib/alert";
+
 import { useCallback, useEffect, useState } from "react";
 import { adminFetch } from "@/lib/adminApi";
 
@@ -13,15 +15,16 @@ export default function CategoriesPage() {
   const load = useCallback(async () => {
     setList((await (await adminFetch("/categories")).json()).data);
   }, []);
-  useEffect(() => { load().catch((e) => alert(e.message)); }, [load]);
+  useEffect(() => { load().catch((e) => showError(e.message)); }, [load]);
 
   async function run(path: string, method: string, body?: object) {
     try {
       await adminFetch(path, { method, body: body && JSON.stringify(body) });
+      toast(method === "DELETE" ? "Delete হয়েছে" : "Save হয়েছে");
       setForm(empty);
       await load();
     } catch (e) {
-      alert((e as Error).message);
+      showError((e as Error).message);
     }
   }
 
@@ -48,7 +51,7 @@ export default function CategoriesPage() {
             <span>{c.sortOrder}. {c.name} {c.showOnHome && "(Home)"}</span>
             <span className="space-x-3">
               <button onClick={() => setForm(c)}>Edit</button>
-              <button onClick={() => confirm("Delete korben?") && run(`/categories/${c.id}`, "DELETE")} className="text-red-600">Delete</button>
+              <button onClick={async () => (await confirmAction("ডিলিট করবেন?")) && run(`/categories/${c.id}`, "DELETE")} className="text-red-600">Delete</button>
             </span>
           </div>
         ))}

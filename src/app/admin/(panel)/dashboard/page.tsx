@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError, confirmAction } from "@/lib/alert";
+
 import { useCallback, useEffect, useState } from "react";
 import Charts, { statuses, type Stats } from "@/components/admin/Charts";
 import { adminFetch } from "@/lib/adminApi";
@@ -56,11 +58,13 @@ export default function DashboardPage() {
   }, [load]);
 
   async function changeStatus(id: number, status: string) {
+    if (status === "cancelled" && !(await confirmAction("অর্ডার বাতিল করবেন?", "বাতিল করুন"))) return;
     try {
       await adminFetch(`/orders/${id}/status`, { method: "PATCH", body: JSON.stringify({ status }) });
       await load();
+      toast("Status update হয়েছে");
     } catch (e) {
-      alert((e as Error).message);
+      showError((e as Error).message);
     }
   }
 
@@ -74,7 +78,7 @@ export default function DashboardPage() {
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
-      alert((e as Error).message);
+      showError((e as Error).message);
     }
   }
 

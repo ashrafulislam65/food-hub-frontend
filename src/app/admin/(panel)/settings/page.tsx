@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError } from "@/lib/alert";
+
 import { useEffect, useState } from "react";
 import { adminFetch } from "@/lib/adminApi";
 import type { Setting } from "@/types";
@@ -8,7 +10,7 @@ export default function SettingsPage() {
   const [data, setData] = useState<Setting | null>(null);
 
   useEffect(() => {
-    adminFetch("/settings").then((r) => r.json()).then((j) => setData(j.data)).catch((e) => alert(e.message));
+    adminFetch("/settings").then((r) => r.json()).then((j) => setData(j.data)).catch((e) => showError(e.message));
   }, []);
 
   if (!data) return null;
@@ -17,9 +19,9 @@ export default function SettingsPage() {
     e.preventDefault();
     try {
       await adminFetch("/settings", { method: "PUT", body: JSON.stringify({ ...data, phone: data?.phone || null }) });
-      alert("Saved");
+      toast("Save হয়েছে");
     } catch (err) {
-      alert((err as Error).message);
+      showError((err as Error).message);
     }
   }
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { toast } from "@/lib/alert";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -22,6 +24,7 @@ export default function LoginPage() {
       if (!res.ok) return setError(json?.message || "Login hoy nai");
 
       localStorage.setItem("token", json.token);
+      toast("Login হয়েছে");
       router.push("/admin/dashboard");
     } catch {
       setError("Backend er sathe connect hocche na");

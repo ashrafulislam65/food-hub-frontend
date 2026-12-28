@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError, confirmAction } from "@/lib/alert";
+
 import { useCallback, useEffect, useState } from "react";
 import ProductForm, { type AdminProduct } from "@/components/admin/ProductForm";
 import { adminFetch } from "@/lib/adminApi";
@@ -21,21 +23,22 @@ export default function AdminProductsPage() {
     setTotalPages(p.totalPages || 1);
     setCategories(c.data);
   }, [page]);
-  useEffect(() => { load().catch((e) => alert(e.message)); }, [load]);
+  useEffect(() => { load().catch((e) => showError(e.message)); }, [load]);
 
   async function remove(id: number) {
-    if (!confirm("Delete korben?")) return;
+    if (!(await confirmAction("ডিলিট করবেন?"))) return;
     try {
       await adminFetch(`/products/${id}`, { method: "DELETE" });
+      toast("Delete হয়েছে");
       await load();
     } catch (e) {
-      alert((e as Error).message);
+      showError((e as Error).message);
     }
   }
 
   async function copyLink(slug: string) {
     await navigator.clipboard.writeText(`${window.location.origin}/products/${encodeURIComponent(slug)}?utm_source=facebook`);
-    alert("Facebook link copy hoyeche");
+    toast("Facebook link copy হয়েছে");
   }
 
   if (editing !== undefined) {
@@ -43,7 +46,7 @@ export default function AdminProductsPage() {
       <ProductForm
         product={editing}
         categories={categories}
-        onDone={() => { setEditing(undefined); load().catch((e) => alert(e.message)); }}
+        onDone={() => { setEditing(undefined); load().catch((e) => showError(e.message)); }}
       />
     );
   }

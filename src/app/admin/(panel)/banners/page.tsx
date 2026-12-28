@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError, confirmAction } from "@/lib/alert";
+
 import { useCallback, useEffect, useState } from "react";
 import ImageUpload from "@/components/admin/ImageUpload";
 import { adminFetch } from "@/lib/adminApi";
@@ -12,14 +14,15 @@ export default function BannersPage() {
   const load = useCallback(async () => {
     setList((await (await adminFetch("/banners/all")).json()).data);
   }, []);
-  useEffect(() => { load().catch((e) => alert(e.message)); }, [load]);
+  useEffect(() => { load().catch((e) => showError(e.message)); }, [load]);
 
   async function run(path: string, method: string, body?: object) {
     try {
       await adminFetch(path, { method, body: body && JSON.stringify(body) });
+      toast(method === "DELETE" ? "Delete হয়েছে" : "Save হয়েছে");
       await load();
     } catch (e) {
-      alert((e as Error).message);
+      showError((e as Error).message);
     }
   }
 
@@ -41,7 +44,7 @@ export default function BannersPage() {
             className="rounded border p-2"
           />
           <button onClick={() => run(`/banners/${id}`, "PUT", { ...b, isActive: !b.isActive })}>{b.isActive ? "Hide" : "Show"}</button>
-          <button onClick={() => confirm("Delete korben?") && run(`/banners/${id}`, "DELETE")} className="text-red-600">Delete</button>
+          <button onClick={async () => (await confirmAction("ডিলিট করবেন?")) && run(`/banners/${id}`, "DELETE")} className="text-red-600">Delete</button>
         </div>
       ))}
     </div>

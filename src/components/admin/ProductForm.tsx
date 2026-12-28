@@ -1,5 +1,7 @@
 "use client";
 
+import { toast, showError } from "@/lib/alert";
+
 import { useState } from "react";
 import ImageUpload from "./ImageUpload";
 import { adminFetch } from "@/lib/adminApi";
@@ -55,9 +57,10 @@ export default function ProductForm({ product, categories, onDone }: Props) {
           })),
         }),
       });
+      toast("Product save হয়েছে");
       onDone();
     } catch (err) {
-      alert((err as Error).message);
+      showError((err as Error).message);
     } finally {
       setSaving(false);
     }
