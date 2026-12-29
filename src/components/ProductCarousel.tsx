@@ -22,7 +22,8 @@ export default function ProductCarousel({ children }: { children: React.ReactNod
     return () => clearInterval(timer);
   }, [paused, move]);
 
-  const arrow = "absolute top-1/3 z-10 rounded bg-white px-3 py-2 text-brand shadow";
+  const arrow =
+  "absolute top-1/3 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white text-3xl font-bold text-brand shadow-lg ring-1 ring-gray-200 hover:bg-brand hover:text-white";
 
   return (
     <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
